@@ -1,12 +1,897 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GG Arena</title>
+  <meta name="description" content="GG Arena — Compete, conquer and rise through the ranks.">
+  <title>GG Arena — Enter the Arena</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #141720;
+      --surface-light: #1b1f2a;
+      --border: #292e3a;
+      --muted: #9298a5;
+      --accent: #b7ff3c;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: #f5f5f5;
+      font-family: 'Inter', sans-serif;
+    }
+
+    a { text-decoration: none; }
+
+    .navbar {
+      background: rgba(11,13,18,.96);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: -1.5px;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .nav-link {
+      color: #a5aab5 !important;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 0 10px;
+      transition: .2s;
+    }
+
+    .nav-link:hover { color: var(--accent) !important; }
+
+    .btn-arena {
+      display: inline-block;
+      background: var(--accent);
+      color: #10130a;
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      padding: 12px 22px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .5px;
+      transition: .2s;
+    }
+
+    .btn-arena:hover {
+      background: #d0ff7a;
+      border-color: #d0ff7a;
+      color: #10130a;
+      transform: translateY(-2px);
+    }
+
+    .btn-dark-outline {
+      display: inline-block;
+      color: white;
+      border: 1px solid #626876;
+      border-radius: 4px;
+      padding: 12px 22px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .btn-dark-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 680px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background:
+        linear-gradient(90deg, #0b0d12 5%, rgba(11,13,18,.9) 43%, rgba(11,13,18,.2) 100%),
+        linear-gradient(0deg, #0b0d12 0%, transparent 35%),
+        url("https://images.unsplash.com/photo-1542751371-adc38448a05e?q=85&w=1800")
+        center/cover;
+    }
+
+    .hero-content { max-width: 680px; }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+
+    .hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(65px, 9vw, 112px);
+      font-weight: 900;
+      line-height: .82;
+      letter-spacing: -2px;
+      margin: 25px 0;
+    }
+
+    .hero h1 span { color: var(--accent); }
+
+    .hero p {
+      color: #b2b7c2;
+      font-size: 15px;
+      line-height: 1.8;
+      max-width: 460px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .hero-bottom {
+      position: absolute;
+      bottom: 25px;
+      left: 0;
+      right: 0;
+    }
+
+    .live-indicator {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .live-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+
+    /* SECTION COMMON */
+
+    .section-tag {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(38px, 5vw, 55px);
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-top: 10px;
+    }
+
+    .section-description {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* STATISTICS */
+
+    .stats-strip {
+      background: #151820;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 32px 0;
+    }
+
+    .stat-number {
+      color: var(--accent);
+      font-size: 31px;
+      font-weight: 800;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 1.3px;
+      margin-top: 5px;
+    }
+
+    /* TOURNAMENTS */
+
+    .tournaments { padding: 95px 0; }
+
+    .tournament-card {
+      height: 100%;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      transition: .3s;
+    }
+
+    .tournament-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+    }
+
+    .tournament-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      filter: brightness(.8);
+    }
+
+    .tournament-info { padding: 22px; }
+
+    .status {
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .status-soon { color: #f4bd58; }
+
+    .tournament-info h4 {
+      font-size: 19px;
+      font-weight: 800;
+      margin-top: 13px;
+    }
+
+    .tournament-info p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .prize {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .meta-label {
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: 1px;
+    }
+
+    .card-action {
+      display: block;
+      text-align: center;
+      background: #202530;
+      color: white;
+      padding: 11px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 4px;
+      margin-top: 20px;
+      transition: .2s;
+    }
+
+    .card-action:hover {
+      background: var(--accent);
+      color: #10130a;
+    }
+
+    /* LEADERBOARD */
+
+    .leaderboard {
+      padding: 90px 0;
+      background: #101218;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .leaderboard-table {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .leaderboard-row {
+      display: grid;
+      grid-template-columns: 65px 2fr 1fr 1fr;
+      align-items: center;
+      padding: 19px 25px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .leaderboard-row:last-child { border-bottom: none; }
+
+    .leaderboard-head {
+      color: var(--muted);
+      background: #1b1f29;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .rank {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 17px;
+    }
+
+    .player-name { font-weight: 700; }
+
+    .player-game {
+      color: var(--muted);
+      font-size: 10px;
+      margin-top: 4px;
+    }
+
+    .points {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    /* COMMUNITY */
+
+    .community { padding: 95px 0; }
+
+    .community-panel {
+      position: relative;
+      overflow: hidden;
+      padding: 65px 50px;
+      border: 1px solid #343b45;
+      border-radius: 6px;
+      background:
+        linear-gradient(100deg, rgba(11,13,18,.98), rgba(11,13,18,.75)),
+        url("https://images.unsplash.com/photo-1511512578047-dfb367046420?q=85&w=1600")
+        center/cover;
+    }
+
+    .community-panel h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(42px, 6vw, 65px);
+      font-weight: 900;
+      line-height: .95;
+      margin: 15px 0;
+    }
+
+    .community-panel h2 span { color: var(--accent); }
+
+    .community-panel p {
+      color: #a9afba;
+      font-size: 13px;
+      line-height: 1.8;
+      max-width: 470px;
+    }
+
+    .community-stats {
+      display: flex;
+      gap: 35px;
+      margin: 30px 0;
+      flex-wrap: wrap;
+    }
+
+    .community-stats strong {
+      display: block;
+      font-size: 22px;
+      color: white;
+    }
+
+    .community-stats small {
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: 1px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #080a0e;
+      border-top: 1px solid var(--border);
+      padding: 55px 0 25px;
+    }
+
+    .footer-brand {
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .footer-brand span { color: var(--accent); }
+
+    .footer-description {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+      max-width: 300px;
+      margin-top: 15px;
+    }
+
+    .footer-heading {
+      color: white;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+    }
+
+    .footer-link {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .footer-link:hover { color: var(--accent); }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+      padding-top: 22px;
+      color: #737986;
+      font-size: 10px;
+    }
+
+    /* MODAL */
+
+    .modal-content {
+      background: #171b24;
+      color: white;
+      border: 1px solid #343a46;
+    }
+
+    .form-control {
+      background: #0e1118;
+      border: 1px solid #343a46;
+      color: white;
+      padding: 12px;
+    }
+
+    .form-control:focus {
+      background: #0e1118;
+      color: white;
+      border-color: var(--accent);
+      box-shadow: none;
+    }
+
+    .form-control::placeholder { color: #777e8a; }
+
+    @media (max-width: 768px) {
+      .hero { min-height: 590px; background-position: 60% center; }
+      .hero h1 { font-size: 72px; }
+      .community-panel { padding: 40px 25px; }
+      .tournaments, .leaderboard, .community { padding: 65px 0; }
+    }
+
+    @media (max-width: 576px) {
+      .leaderboard-row {
+        grid-template-columns: 35px 1.5fr .7fr .8fr;
+        padding: 15px 10px;
+        font-size: 11px;
+      }
+
+      .leaderboard-head { font-size: 8px; }
+      .player-game { font-size: 9px; }
+      .hero h1 { font-size: 62px; }
+      .hero-bottom { bottom: 15px; }
+    }
+  </style>
 </head>
+
 <body>
-  <h1>GG ARENA</h1>
-  <p>Your gaming arena starts here.</p>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top py-3">
+    <div class="container">
+
+      <a class="navbar-brand brand" href="#home">
+        GG<span>ARENA.</span>
+      </a>
+
+      <button class="navbar-toggler" type="button"
+        data-bs-toggle="collapse" data-bs-target="#mainNav"
+        aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tournaments">Tournaments</a></li>
+          <li class="nav-item"><a class="nav-link" href="#leaderboard">Leaderboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="#community">Community</a></li>
+        </ul>
+
+        <button class="btn btn-arena" data-bs-toggle="modal" data-bs-target="#joinModal">
+          JOIN ARENA ↗
+        </button>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+
+        <div class="eyebrow">THE NEXT LEVEL OF COMPETITION</div>
+
+        <h1>
+          PLAY HARD.<br>
+          <span>RISE HIGHER.</span>
+        </h1>
+
+        <p>
+          Enter the arena. Compete with the best, join tournaments,
+          challenge rivals and prove your place on the leaderboard.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#tournaments" class="btn-arena">EXPLORE TOURNAMENTS ↗</a>
+          <a href="#community" class="btn-dark-outline">OUR COMMUNITY</a>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="hero-bottom">
+      <div class="container d-flex justify-content-between">
+        <div class="live-indicator"><span class="live-dot"></span>ARENA IS LIVE</div>
+        <div class="text-secondary small">COMPETE. CONQUER. REPEAT.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATISTICS -->
+  <section class="stats-strip">
+    <div class="container">
+      <div class="row text-center g-4">
+
+        <div class="col-6 col-md-3">
+          <div class="stat-number">12K+</div>
+          <div class="stat-label">REGISTERED PLAYERS</div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="stat-number">850+</div>
+          <div class="stat-label">TOURNAMENTS</div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="stat-number">₹25L+</div>
+          <div class="stat-label">PRIZE MONEY</div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="stat-number">24/7</div>
+          <div class="stat-label">GAMING COMMUNITY</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TOURNAMENTS -->
+  <section class="tournaments" id="tournaments">
+    <div class="container">
+
+      <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-5">
+        <div>
+          <div class="section-tag">COMPETE. CONQUER. WIN.</div>
+          <h2 class="section-title">LIVE TOURNAMENTS</h2>
+          <p class="section-description mb-0">Your next victory starts here.</p>
+        </div>
+
+        <a href="#tournaments" class="btn-dark-outline">VIEW ALL ↗</a>
+      </div>
+
+      <div class="row g-4">
+
+        <div class="col-md-4">
+          <div class="tournament-card">
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=700" alt="Esports tournament">
+            <div class="tournament-info">
+              <span class="status">● REGISTRATION OPEN</span>
+              <h4>Valorant Showdown</h4>
+              <p>5v5 · PC · Single Elimination</p>
+              <hr style="border-color:#343844">
+              <div class="d-flex justify-content-between">
+                <div>
+                  <div class="meta-label">PRIZE POOL</div>
+                  <div class="prize">₹25,000</div>
+                </div>
+                <div class="text-end">
+                  <div class="meta-label">PLAYERS</div>
+                  <div class="prize">32/64</div>
+                </div>
+              </div>
+              <button class="card-action w-100 border-0" data-bs-toggle="modal" data-bs-target="#joinModal">REGISTER NOW ↗</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="tournament-card">
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=700" alt="Gaming setup">
+            <div class="tournament-info">
+              <span class="status">● REGISTRATION OPEN</span>
+              <h4>BGMI Battle Arena</h4>
+              <p>Squad · Mobile · Battle Royale</p>
+              <hr style="border-color:#343844">
+              <div class="d-flex justify-content-between">
+                <div>
+                  <div class="meta-label">PRIZE POOL</div>
+                  <div class="prize">₹15,000</div>
+                </div>
+                <div class="text-end">
+                  <div class="meta-label">TEAMS</div>
+                  <div class="prize">18/25</div>
+                </div>
+              </div>
+              <button class="card-action w-100 border-0" data-bs-toggle="modal" data-bs-target="#joinModal">REGISTER NOW ↗</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="tournament-card">
+            <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=700" alt="Gaming controller">
+            <div class="tournament-info">
+              <span class="status status-soon">● STARTING SOON</span>
+              <h4>EA FC Championship</h4>
+              <p>1v1 · PC · Knockout</p>
+              <hr style="border-color:#343844">
+              <div class="d-flex justify-content-between">
+                <div>
+                  <div class="meta-label">PRIZE POOL</div>
+                  <div class="prize">₹10,000</div>
+                </div>
+                <div class="text-end">
+                  <div class="meta-label">PLAYERS</div>
+                  <div class="prize">12/32</div>
+                </div>
+              </div>
+              <button class="card-action w-100 border-0" data-bs-toggle="modal" data-bs-target="#joinModal">REGISTER NOW ↗</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERBOARD -->
+  <section class="leaderboard" id="leaderboard">
+    <div class="container">
+
+      <div class="mb-5">
+        <div class="section-tag">THE BEST OF THE BEST</div>
+        <h2 class="section-title">TOP PLAYERS</h2>
+        <p class="section-description">Climb the ranks. Make your name count.</p>
+      </div>
+
+      <div class="leaderboard-table">
+
+        <div class="leaderboard-row leaderboard-head">
+          <div>RANK</div>
+          <div>PLAYER</div>
+          <div>WINS</div>
+          <div>POINTS</div>
+        </div>
+
+        <div class="leaderboard-row">
+          <div class="rank">01</div>
+          <div>
+            <div class="player-name">ShadowX</div>
+            <div class="player-game">Valorant · India</div>
+          </div>
+          <div>48</div>
+          <div class="points">2,450</div>
+        </div>
+
+        <div class="leaderboard-row">
+          <div class="rank">02</div>
+          <div>
+            <div class="player-name">RogueKing</div>
+            <div class="player-game">BGMI · India</div>
+          </div>
+          <div>42</div>
+          <div class="points">2,280</div>
+        </div>
+
+        <div class="leaderboard-row">
+          <div class="rank">03</div>
+          <div>
+            <div class="player-name">NeonStrike</div>
+            <div class="player-game">EA FC · India</div>
+          </div>
+          <div>39</div>
+          <div class="points">2,100</div>
+        </div>
+
+        <div class="leaderboard-row">
+          <div class="rank">04</div>
+          <div>
+            <div class="player-name">FrostByte</div>
+            <div class="player-game">Valorant · India</div>
+          </div>
+          <div>35</div>
+          <div class="points">1,950</div>
+        </div>
+
+        <div class="leaderboard-row">
+          <div class="rank">05</div>
+          <div>
+            <div class="player-name">ViperX</div>
+            <div class="player-game">BGMI · India</div>
+          </div>
+          <div>31</div>
+          <div class="points">1,820</div>
+        </div>
+
+      </div>
+
+      <div class="text-center mt-4">
+        <a href="#leaderboard" class="btn-dark-outline">FULL LEADERBOARD ↗</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- COMMUNITY -->
+  <section class="community" id="community">
+    <div class="container">
+
+      <div class="community-panel">
+        <div class="section-tag">MORE THAN JUST A GAME</div>
+
+        <h2>
+          FIND YOUR<br>
+          <span>PEOPLE.</span>
+        </h2>
+
+        <p>
+          Meet competitive players, build your squad, share strategies
+          and find your next teammate. The arena is better together.
+        </p>
+
+        <div class="community-stats">
+          <div>
+            <strong>12K+</strong>
+            <small>PLAYERS</small>
+          </div>
+          <div>
+            <strong>300+</strong>
+            <small>ACTIVE SQUADS</small>
+          </div>
+          <div>
+            <strong>24/7</strong>
+            <small>COMMUNITY</small>
+          </div>
+        </div>
+
+        <a href="https://discord.com/" target="_blank" rel="noopener noreferrer" class="btn-arena">
+          JOIN OUR COMMUNITY ↗
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+
+      <div class="row g-4">
+
+        <div class="col-md-5">
+          <div class="footer-brand">GG<span style="color:#b7ff3c">ARENA.</span></div>
+          <p class="footer-description">
+            A home for competitive gamers. Find tournaments,
+            challenge players and make your mark in the arena.
+          </p>
+        </div>
+
+        <div class="col-6 col-md-2">
+          <div class="footer-heading">EXPLORE</div>
+          <a href="#home" class="footer-link">Home</a>
+          <a href="#tournaments" class="footer-link">Tournaments</a>
+          <a href="#leaderboard" class="footer-link">Leaderboard</a>
+          <a href="#community" class="footer-link">Community</a>
+        </div>
+
+        <div class="col-6 col-md-2">
+          <div class="footer-heading">GAMES</div>
+          <a href="#tournaments" class="footer-link">Valorant</a>
+          <a href="#tournaments" class="footer-link">BGMI</a>
+          <a href="#tournaments" class="footer-link">EA FC</a>
+        </div>
+
+        <div class="col-md-3">
+          <div class="footer-heading">GET IN THE GAME</div>
+          <p class="footer-description">
+            Your next match is waiting.
+          </p>
+          <button class="btn btn-arena mt-2" data-bs-toggle="modal" data-bs-target="#joinModal">
+            JOIN ARENA ↗
+          </button>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom d-flex justify-content-between flex-wrap gap-2">
+        <span>© 2026 GG ARENA. ALL RIGHTS RESERVED.</span>
+        <span>BUILT FOR THE COMPETITIVE.</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- REGISTRATION MODAL -->
+  <div class="modal fade" id="joinModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+        <div class="modal-header border-secondary">
+          <div>
+            <div class="section-tag">YOUR NEXT MATCH STARTS HERE</div>
+            <h4 class="mt-2 mb-0 fw-bold">JOIN THE ARENA</h4>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <form id="joinForm">
+          <div class="modal-body p-4">
+
+            <label class="form-label small">GAMER TAG</label>
+            <input type="text" class="form-control mb-3" placeholder="Enter your gamer tag" required>
+
+            <label class="form-label small">EMAIL ADDRESS</label>
+            <input type="email" class="form-control mb-3" placeholder="Enter your email" required>
+
+            <label class="form-label small">FAVOURITE GAME</label>
+            <select class="form-control mb-3" required>
+              <option value="">Choose a game</option>
+              <option>Valorant</option>
+              <option>BGMI</option>
+              <option>EA FC</option>
+              <option>Other</option>
+            </select>
+
+            <button type="submit" class="btn btn-arena w-100 mt-2">
+              SUBMIT REGISTRATION ↗
+            </button>
+
+            <p class="text-secondary small mt-3 mb-0" id="formMessage">
+              Demo registration only. No data is sent or stored.
+            </p>
+
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    document.getElementById("joinForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      document.getElementById("formMessage").textContent =
+        "Demo submitted! Connect a backend to receive real registrations.";
+
+      this.reset();
+    });
+  </script>
+
 </body>
 </html>
