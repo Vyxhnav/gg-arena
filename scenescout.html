@@ -1,0 +1,702 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SceneScout — Find Your Next Watch</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#101114;
+  --surface:#1b1c21;
+  --border:#303138;
+  --accent:#c5f36a;
+  --muted:#92939c;
+}
+
+* { box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  background:var(--bg);
+  color:#f5f5f5;
+  font-family:'DM Sans',sans-serif;
+}
+
+.navbar {
+  background:rgba(16,17,20,.96);
+  border-bottom:1px solid var(--border);
+}
+
+.brand {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:25px;
+  font-weight:700;
+  color:#fff;
+}
+
+.brand span,.accent { color:var(--accent); }
+
+.nav-link { color:#aaa!important; }
+.nav-link:hover { color:var(--accent)!important; }
+
+.hero {
+  min-height:480px;
+  display:flex;
+  align-items:center;
+  background:
+    linear-gradient(90deg,#101114 5%,rgba(16,17,20,.88) 48%,rgba(16,17,20,.3)),
+    url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1600') center/cover;
+}
+
+.hero h1 {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(42px,6vw,76px);
+  font-weight:700;
+  max-width:700px;
+  line-height:1.08;
+}
+
+.hero p { color:#aaa; }
+
+.section-title {
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:700;
+}
+
+.section-subtitle {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.search-box {
+  background:var(--surface);
+  border:1px solid var(--border);
+  color:white;
+  padding:13px 18px;
+}
+
+.search-box:focus {
+  background:var(--surface);
+  color:white;
+  border-color:var(--accent);
+  box-shadow:none;
+}
+
+.search-box::placeholder { color:#777; }
+
+.category {
+  background:#202126;
+  color:var(--accent);
+  border:1px solid #393b40;
+  border-radius:30px;
+  padding:8px 17px;
+  font-size:13px;
+  transition:.2s;
+}
+
+.category:hover,.category.active {
+  background:var(--accent);
+  color:#101114;
+  border-color:var(--accent);
+}
+
+.movie-card {
+  color:white;
+  height:100%;
+  transition:transform .2s;
+}
+
+.movie-card:hover { transform:translateY(-5px); }
+
+.poster {
+  width:100%;
+  aspect-ratio:2/3;
+  object-fit:cover;
+  border-radius:9px;
+  background:#292a30;
+  cursor:pointer;
+}
+
+.movie-title {
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.movie-title:hover { color:var(--accent); }
+
+.movie-meta {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.rating {
+  color:var(--accent);
+  font-size:13px;
+  white-space:nowrap;
+}
+
+.watch-btn {
+  width:100%;
+  border:1px solid #555;
+  color:#ddd;
+  background:transparent;
+  border-radius:6px;
+  padding:8px 12px;
+  font-size:12px;
+  transition:.2s;
+}
+
+.watch-btn:hover,.watch-btn.saved {
+  background:var(--accent);
+  color:#101114;
+  border-color:var(--accent);
+}
+
+.trending-section {
+  background:#15161a;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+
+.trending-track {
+  display:flex;
+  gap:18px;
+  overflow-x:auto;
+  padding:10px 2px 20px;
+  scrollbar-width:thin;
+  scrollbar-color:#555 transparent;
+}
+
+.trending-item {
+  flex:0 0 155px;
+}
+
+.trending-item img {
+  width:100%;
+  aspect-ratio:2/3;
+  object-fit:cover;
+  border-radius:9px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.trending-item img:hover { transform:scale(1.03); }
+
+.trending-item h6 {
+  font-size:13px;
+  margin-top:10px;
+  font-weight:600;
+}
+
+.trending-item p {
+  font-size:12px;
+  color:var(--muted);
+}
+
+.empty-state {
+  color:var(--muted);
+  background:var(--surface);
+  border:1px dashed var(--border);
+  padding:35px;
+  border-radius:10px;
+  text-align:center;
+  width:100%;
+}
+
+.details-poster {
+  width:100%;
+  border-radius:9px;
+  object-fit:cover;
+}
+
+.modal-content {
+  background:#191a1f;
+  color:#f5f5f5;
+  border:1px solid #393b40;
+}
+
+.modal-header,.modal-footer { border-color:var(--border); }
+.btn-close { filter:invert(1); }
+
+footer {
+  border-top:1px solid var(--border);
+  color:#777;
+}
+
+footer a {
+  color:#aaa;
+  text-decoration:none;
+}
+
+footer a:hover { color:var(--accent); }
+
+@media(max-width:576px) {
+  .hero { min-height:400px; }
+  .trending-item { flex-basis:135px; }
+  .hero h1 { font-size:45px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+<div class="container py-2">
+
+<a class="navbar-brand brand" href="#">Scene<span>Scout.</span></a>
+
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="nav">
+<div class="navbar-nav ms-auto gap-lg-3">
+<a class="nav-link" href="#discover">Discover</a>
+<a class="nav-link" href="#trending">Trending</a>
+<a class="nav-link" href="#watchlist">Watchlist</a>
+</div>
+</div>
+
+</div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+<div class="container py-5">
+
+<p class="accent text-uppercase fw-bold small">YOUR NEXT FAVOURITE STARTS HERE</p>
+
+<h1>Find your next <span class="accent">great watch.</span></h1>
+
+<p class="mt-3 mb-4">Explore films worth your time. Discover stories you'll remember.</p>
+
+<a href="#discover" class="btn btn-light rounded-pill px-4 py-2 fw-semibold">
+Explore titles ↗
+</a>
+
+</div>
+</header>
+
+<!-- TRENDING -->
+<section class="trending-section py-5" id="trending">
+<div class="container">
+
+<div class="mb-4">
+<p class="accent small text-uppercase fw-bold mb-2">POPULAR RIGHT NOW</p>
+<h2 class="section-title">Trending picks</h2>
+<p class="section-subtitle">Movies worth adding to your watchlist.</p>
+</div>
+
+<div class="trending-track" id="trendingGrid"></div>
+
+</div>
+</section>
+
+<!-- DISCOVER -->
+<main class="container py-5" id="discover">
+
+<div class="row align-items-center mb-4">
+<div class="col-md-6">
+<p class="accent small text-uppercase fw-bold mb-2">EXPLORE THE COLLECTION</p>
+<h2 class="section-title mb-1">Discover</h2>
+<p class="section-subtitle mb-0">Find something for your next movie night.</p>
+</div>
+
+<div class="col-md-6 mt-3 mt-md-0">
+<input type="search" id="search" class="form-control search-box" placeholder="Search movies...">
+</div>
+</div>
+
+<div class="d-flex flex-wrap gap-2 mb-4" id="filters">
+<button class="category active" data-genre="All">All</button>
+<button class="category" data-genre="Action">Action</button>
+<button class="category" data-genre="Drama">Drama</button>
+<button class="category" data-genre="Sci-Fi">Sci-Fi</button>
+<button class="category" data-genre="Animation">Animation</button>
+<button class="category" data-genre="Thriller">Thriller</button>
+</div>
+
+<div class="row g-4" id="movieGrid"></div>
+
+</main>
+
+<!-- WATCHLIST -->
+<section class="container py-5" id="watchlist">
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+<div>
+<p class="accent small text-uppercase fw-bold mb-2">YOUR PERSONAL COLLECTION</p>
+<h2 class="section-title mb-1">My Watchlist</h2>
+<p class="section-subtitle mb-0">Movies saved for another day.</p>
+</div>
+
+<span class="accent" id="watchCount">0 titles</span>
+</div>
+
+<div class="row g-4" id="watchGrid"></div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="py-4 mt-5">
+<div class="container d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+<div>
+<span class="brand">Scene<span>Scout.</span></span>
+<p class="small mb-0 mt-1">Find something worth watching.</p>
+</div>
+
+<div class="d-flex gap-3 small">
+<a href="#discover">Discover</a>
+<a href="#trending">Trending</a>
+<a href="#watchlist">Watchlist</a>
+</div>
+
+</div>
+</footer>
+
+<!-- MOVIE DETAILS MODAL -->
+<div class="modal fade" id="movieModal" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered modal-lg">
+<div class="modal-content">
+
+<div class="modal-header">
+<h5 class="modal-title section-title" id="modalTitle">Movie Details</h5>
+<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body p-4">
+<div class="row g-4">
+
+<div class="col-md-4">
+<img id="modalPoster" class="details-poster" src="" alt="Movie poster">
+</div>
+
+<div class="col-md-8">
+<p class="accent small text-uppercase fw-bold" id="modalGenre"></p>
+<h3 class="section-title" id="modalHeading"></h3>
+<p class="text-secondary" id="modalInfo"></p>
+<p class="rating fs-6" id="modalRating"></p>
+
+<h6 class="mt-4">Synopsis</h6>
+<p class="text-secondary" id="modalSynopsis"></p>
+
+<button class="watch-btn mt-3" id="modalWatchButton">
+＋ Add to Watchlist
+</button>
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+const movies = [
+{
+title:"Interstellar",
+genre:"Sci-Fi",
+year:2014,
+rating:"8.7",
+poster:"https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
+synopsis:"A team of explorers travels beyond this galaxy to discover whether mankind has a future among the stars."
+},
+{
+title:"The Dark Knight",
+genre:"Action",
+year:2008,
+rating:"9.0",
+poster:"https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+synopsis:"Batman faces a criminal mastermind who pushes Gotham City into chaos and challenges his principles."
+},
+{
+title:"Whiplash",
+genre:"Drama",
+year:2014,
+rating:"8.5",
+poster:"https://image.tmdb.org/t/p/w500/7fn624j5lj3xTme2SgiLCeuedmO.jpg",
+synopsis:"A young drummer enters a demanding music conservatory and faces an instructor whose methods test his limits."
+},
+{
+title:"Spider-Man: Into the Spider-Verse",
+genre:"Animation",
+year:2018,
+rating:"8.4",
+poster:"https://image.tmdb.org/t/p/w500/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg",
+synopsis:"Teenager Miles Morales discovers his powers and meets Spider-People from different dimensions."
+},
+{
+title:"Dune: Part Two",
+genre:"Sci-Fi",
+year:2024,
+rating:"8.5",
+poster:"https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",
+synopsis:"Paul Atreides joins forces with the Fremen while seeking justice and confronting the future of Arrakis."
+},
+{
+title:"Mad Max: Fury Road",
+genre:"Action",
+year:2015,
+rating:"8.1",
+poster:"https://image.tmdb.org/t/p/w500/hA2ple9q4qnwxp3hKVNhroipsir.jpg",
+synopsis:"In a harsh desert wasteland, Max joins Furiosa in a desperate escape from a tyrannical warlord."
+},
+{
+title:"The Shawshank Redemption",
+genre:"Drama",
+year:1994,
+rating:"9.3",
+poster:"https://image.tmdb.org/t/p/w500/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg",
+synopsis:"Two prisoners form a lasting friendship while finding hope and purpose inside Shawshank prison."
+},
+{
+title:"Your Name",
+genre:"Animation",
+year:2016,
+rating:"8.4",
+poster:"https://image.tmdb.org/t/p/w500/q719jXXEzOoYaps6babgKnONONX.jpg",
+synopsis:"Two teenagers mysteriously begin switching bodies and try to understand the connection between them."
+},
+{
+title:"Inception",
+genre:"Sci-Fi",
+year:2010,
+rating:"8.8",
+poster:"https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg",
+synopsis:"A skilled thief enters people's dreams to steal secrets and receives an impossible assignment."
+},
+{
+title:"Parasite",
+genre:"Thriller",
+year:2019,
+rating:"8.5",
+poster:"https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
+synopsis:"A poor family gradually becomes involved with a wealthy household, with unexpected consequences."
+},
+{
+title:"The Grand Budapest Hotel",
+genre:"Drama",
+year:2014,
+rating:"8.1",
+poster:"https://image.tmdb.org/t/p/w500/eWdyYQreja6JGCzqHWXpWHDrrPo.jpg",
+synopsis:"A hotel concierge and his young assistant become caught in an unusual adventure involving a valuable painting."
+},
+{
+title:"Joker",
+genre:"Thriller",
+year:2019,
+rating:"8.4",
+poster:"https://image.tmdb.org/t/p/w500/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg",
+synopsis:"A troubled comedian struggles to find his place in Gotham City as his life takes a dark turn."
+}
+];
+
+let watchlist = [];
+
+try {
+  const stored = JSON.parse(localStorage.getItem("scenescout-watchlist"));
+  watchlist = Array.isArray(stored)
+    ? stored.filter(item => movies.some(movie => movie.title === item.title))
+    : [];
+} catch {
+  watchlist = [];
+}
+
+let currentGenre = "All";
+let selectedMovie = null;
+
+const modal = new bootstrap.Modal(document.getElementById("movieModal"));
+
+function saveWatchlist() {
+  localStorage.setItem("scenescout-watchlist", JSON.stringify(watchlist));
+}
+
+function isSaved(title) {
+  return watchlist.some(item => item.title === title);
+}
+
+function movieCard(movie) {
+  const saved = isSaved(movie.title);
+
+  return `
+  <div class="col-6 col-md-4 col-lg-3">
+    <div class="movie-card">
+
+      <img class="poster"
+        src="${movie.poster}"
+        alt="${movie.title} poster"
+        loading="lazy"
+        onclick="openDetails('${movie.title.replace(/'/g,"\\'")}')">
+
+      <div class="pt-3">
+
+        <h6 class="movie-title mb-1"
+          onclick="openDetails('${movie.title.replace(/'/g,"\\'")}')">
+          ${movie.title}
+        </h6>
+
+        <div class="d-flex justify-content-between mb-3">
+          <small class="movie-meta">${movie.year} · ${movie.genre}</small>
+          <span class="rating">★ ${movie.rating}</span>
+        </div>
+
+        <button class="watch-btn ${saved ? "saved" : ""}"
+          onclick="toggleWatchlist('${movie.title.replace(/'/g,"\\'")}')">
+          ${saved ? "✓ Saved" : "＋ Add to Watchlist"}
+        </button>
+
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderMovies(list) {
+  const grid = document.getElementById("movieGrid");
+
+  grid.innerHTML = list.length
+    ? list.map(movieCard).join("")
+    : '<div class="col-12"><div class="empty-state">No movies found. Try another search.</div></div>';
+}
+
+function renderTrending() {
+  const trendingTitles = [
+    "Dune: Part Two",
+    "Interstellar",
+    "The Dark Knight",
+    "Inception",
+    "Joker",
+    "Your Name"
+  ];
+
+  const trendingMovies = trendingTitles
+    .map(title => movies.find(movie => movie.title === title))
+    .filter(Boolean);
+
+  document.getElementById("trendingGrid").innerHTML =
+    trendingMovies.map(movie => `
+      <div class="trending-item">
+        <img src="${movie.poster}"
+          alt="${movie.title} poster"
+          loading="lazy"
+          onclick="openDetails('${movie.title.replace(/'/g,"\\'")}')">
+        <h6>${movie.title}</h6>
+        <p>★ ${movie.rating} · ${movie.year}</p>
+      </div>
+    `).join("");
+}
+
+function renderWatchlist() {
+  const grid = document.getElementById("watchGrid");
+
+  document.getElementById("watchCount").textContent =
+    watchlist.length + (watchlist.length === 1 ? " title" : " titles");
+
+  grid.innerHTML = watchlist.length
+    ? watchlist.map(movieCard).join("")
+    : '<div class="col-12"><div class="empty-state">Your watchlist is empty.<br>Add a movie from Discover to save it here.</div></div>';
+}
+
+function toggleWatchlist(title) {
+  const movie = movies.find(item => item.title === title);
+
+  if (!movie) return;
+
+  if (isSaved(title)) {
+    watchlist = watchlist.filter(item => item.title !== title);
+  } else {
+    watchlist.push(movie);
+  }
+
+  saveWatchlist();
+  showCurrentView();
+  renderWatchlist();
+
+  if (selectedMovie && selectedMovie.title === title) {
+    updateModalButton();
+  }
+}
+
+function showCurrentView() {
+  const search = document.getElementById("search").value.toLowerCase().trim();
+
+  const filtered = movies.filter(movie =>
+    (currentGenre === "All" || movie.genre === currentGenre) &&
+    movie.title.toLowerCase().includes(search)
+  );
+
+  renderMovies(filtered);
+}
+
+function filterMovies(genre, button) {
+  currentGenre = genre;
+
+  document.querySelectorAll(".category").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  button.classList.add("active");
+  showCurrentView();
+}
+
+function openDetails(title) {
+  selectedMovie = movies.find(movie => movie.title === title);
+
+  if (!selectedMovie) return;
+
+  document.getElementById("modalTitle").textContent = selectedMovie.title;
+  document.getElementById("modalHeading").textContent = selectedMovie.title;
+  document.getElementById("modalPoster").src = selectedMovie.poster;
+  document.getElementById("modalPoster").alt = selectedMovie.title + " poster";
+  document.getElementById("modalGenre").textContent = selectedMovie.genre;
+  document.getElementById("modalInfo").textContent = "Released " + selectedMovie.year;
+  document.getElementById("modalRating").textContent = "★ " + selectedMovie.rating + " / 10";
+  document.getElementById("modalSynopsis").textContent = selectedMovie.synopsis;
+
+  updateModalButton();
+  modal.show();
+}
+
+function updateModalButton() {
+  if (!selectedMovie) return;
+
+  const button = document.getElementById("modalWatchButton");
+  const saved = isSaved(selectedMovie.title);
+
+  button.textContent = saved
+    ? "✓ Remove from Watchlist"
+    : "＋ Add to Watchlist";
+
+  button.classList.toggle("saved", saved);
+}
+
+document.getElementById("modalWatchButton").addEventListener("click", () => {
+  if (selectedMovie) toggleWatchlist(selectedMovie.title);
+});
+
+document.getElementById("search").addEventListener("input", showCurrentView);
+
+document.querySelectorAll(".category").forEach(button => {
+  button.addEventListener("click", () => {
+    filterMovies(button.dataset.genre, button);
+  });
+});
+
+renderTrending();
+renderMovies(movies);
+renderWatchlist();
+</script>
+
+</body>
+</html>
